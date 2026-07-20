@@ -11,7 +11,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public final class FloatsPool {
     private final int arrayLength;
-    private final int maxPoolSize;
+    private int maxPoolSize;
     private final Queue<float[]> pool = new ConcurrentLinkedQueue<>();
     private final AtomicInteger size = new AtomicInteger(0); // 当前空闲数组数量
 
@@ -87,5 +87,16 @@ public final class FloatsPool {
     public void clear() {
         pool.clear();
         size.set(0);
+    }
+
+    public int getMaxPoolSize() {
+        return maxPoolSize;
+    }
+
+    public void setMaxPoolSize(int maxPoolSize) {
+        if (maxPoolSize < 0) {
+            throw new IllegalArgumentException("maxPoolSize must be non-negative");
+        }
+        this.maxPoolSize = maxPoolSize;
     }
 }
