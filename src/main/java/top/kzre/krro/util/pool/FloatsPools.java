@@ -6,6 +6,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * 浮点数组池的全局工厂，按数组长度缓存单例池实例。
  * 支持动态调整每个池的最大缓存数量。
  */
+@Deprecated
 public final class FloatsPools {
     private static final ConcurrentHashMap<Integer, FloatsPool> POOL_MAP = new ConcurrentHashMap<>();
 
