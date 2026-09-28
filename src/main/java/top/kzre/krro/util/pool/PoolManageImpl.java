@@ -1,5 +1,6 @@
 package top.kzre.krro.util.pool;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -68,7 +69,7 @@ public class PoolManageImpl implements PoolManager {
             int memoryLimit = holder.getMemoryLimit();
             if (memoryLimit > 0 && totalMemory > memoryLimit) {
                 // 需要清理，按优先级排序（低优先级先清理）
-                pools.sort((a, b) -> Integer.compare(a.priority(), b.priority()));
+                pools.sort(Comparator.comparingInt(PoolStat::priority));
                 for (PoolStat p : pools) {
                     if (totalMemory <= memoryLimit) break;
                     // 如果单个池超过其最大允许，先折叠

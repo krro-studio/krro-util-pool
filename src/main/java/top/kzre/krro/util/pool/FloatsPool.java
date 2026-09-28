@@ -86,7 +86,12 @@ public final class FloatsPool implements PoolStat {
 
     @Override
     public int priority() {
-        // 长度越长，优先级越低（越容易被清理）
+        // 核心常用尺寸，最高优先级
+        if (arrayLength == 2 || arrayLength == 3 || arrayLength == 4 ||
+                arrayLength == 6 || arrayLength == 16 ||
+                arrayLength == 64 || arrayLength == 256) {
+            return 100;
+        }
         if (arrayLength <= 1024) return 10;
         else if (arrayLength <= 16384) return 5;
         else return 1;
