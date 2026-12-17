@@ -8,6 +8,9 @@
     <artifactId>krro-util-pool</artifactId>
     <version>0.1.0</version>
 
+    <!-- Central 强制要求 <name>，一般与 artifactId 一致即可 -->
+    <name>krro-util-pool</name>
+
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
@@ -23,7 +26,6 @@
                 <extensions>true</extensions>
                 <configuration>
                     <publishingServerId>central</publishingServerId>
-                    <!-- true: deploy 后自动发布；false: 需要在网页手动 Release -->
                     <autoPublish>false</autoPublish>
                     <waitUntil>published</waitUntil>
                 </configuration>
@@ -49,8 +51,54 @@
                     </gpgArguments>
                 </configuration>
             </plugin>
+
+            <!-- 生成包含源码的 sources.jar -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.0</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- 生成包含文档的 javadoc.jar -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <encoding>UTF-8</encoding>
+                    <!-- 3.6.0 里 additionalparam 已废弃，改用 doclint -->
+                    <doclint>none</doclint>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
+
+    <!-- Central 强制要求 <developers> -->
+    <developers>
+        <developer>
+            <id>krro-studio</id>
+            <name>krro-studio</name>
+            <email>huixiangchen0314@gmail.com</email>
+            <organization>krro-studio</organization>
+            <organizationUrl>https://github.com/krro-studio</organizationUrl>
+        </developer>
+    </developers>
 
     <scm>
         <connection>scm:git:git://github.com/krro-studio/krro-util-pool.git</connection>
@@ -59,10 +107,13 @@
     </scm>
     <description>Primitive pool manager</description>
     <url>https://github.com/krro-studio/krro-util-pool</url>
+
     <licenses>
         <license>
             <name>Eclipse Public License 1.0</name>
             <url>https://opensource.org/license/epl-1-0/</url>
+            <!-- Central 校验希望看到 distribution -->
+            <distribution>repo</distribution>
         </license>
     </licenses>
 
